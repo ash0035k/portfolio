@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akshay Desai | Personal Portfolio (CIE-II Activity-6)</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. CSS VARIABLES & BASE RESET (Beginner-Friendly Standard CSS3)
+       ===================================================================== */
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 12px 24px rgba(30, 58, 138, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =====================================================================
+       2. STICKY TOP NAVIGATION BAR
+       ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.125rem;
+      color: var(--primary);
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--text-body);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-hover);
+    }
+
+    .nav-cta {
+      background-color: var(--primary);
+      color: #ffffff !important;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-weight: 600 !important;
+      transition: background-color 0.2s ease !important;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    /* =====================================================================
+       3. HERO & ABOUT ME SECTION (#about)
+       ===================================================================== */
+    .hero {
+      padding: 64px 0;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background-color: #dbeafe;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.65rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--primary-hover);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .hero-bio {
+      font-size: 1rem;
+      color: var(--text-body);
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background-color: #f1f5f9;
+      transform: translateY(-2px);
+    }
+
+    .profile-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .avatar-ring {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 16px auto;
+      border: 4px solid #dbeafe;
+      background-color: #e2e8f0;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-card h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .profile-role {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-hover);
+      margin-top: 4px;
+    }
+
+    .profile-loc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       4. SHARED SECTION & CARD STYLES
+       ===================================================================== */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background-color: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 34px;
+    }
+
+    .section-tag {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary-hover);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* =====================================================================
+       5. EDUCATION TIMELINE CARDS (#education)
+       ===================================================================== */
+    .edu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge-blue {
+      background-color: #dbeafe;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-gray {
+      background-color: #f1f5f9;
+      color: var(--text-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .edu-inst {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary-hover);
+      margin-bottom: 4px;
+    }
+
+    .edu-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* =====================================================================
+       6. SKILLS GRID (#skills)
+       ===================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .skill-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skill-box:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .skill-box h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--primary-hover);
+      display: inline-block;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-tag {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text-main);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 8px;
+    }
+
+    /* =====================================================================
+       7. PROJECTS & CERTIFICATIONS MEDIA CARDS (#projects, #certifications)
+       ===================================================================== */
+    .media-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .media-preview {
+      width: 100%;
+      height: 220px;
+      background-color: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .media-preview img,
+    .media-preview embed,
+    .media-preview object {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+    }
+
+    .media-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .media-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tech-line {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .media-body h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .media-body p {
+      font-size: 0.94rem;
+      color: var(--text-body);
+    }
+
+    .card-footer-link {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-footer-link a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-hover);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-footer-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* =====================================================================
+       8. CONTACT SECTION (#contact)
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 28px;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.94rem;
+    }
+
+    .contact-list li strong {
+      display: inline-block;
+      min-width: 86px;
+      color: var(--text-main);
+    }
+
+    .contact-list a {
+      color: var(--primary-hover);
+      word-break: break-all;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background-color: #ffffff;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-hover);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       9. FOOTER & RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    .footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+      padding: 28px 0;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid-2,
+      .skills-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 20px;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-cta {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       STICKY TOP NAVIGATION BAR
+       ======================================================================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#about" class="brand">
+        <span class="brand-badge">AD</span>
+        <span>Akshay Desai</span>
+      </a>
+
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open Navigation Menu">
+        &#9776; Menu
+      </button>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         1. HERO & ABOUT ME SECTION (#about)
+         ===================================================================== -->
+    <section id="about" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">S.Y. B.Tech Computer Engineering (SYCO-A) • Roll No: CO2119</span>
+          <h1>Hi, I'm <span>Akshay Desai</span></h1>
+          <p class="hero-subtitle">
+            Computer Engineering Student at Zeal College of Engineering &amp; Research (ZCOER), Pune
+          </p>
+          <p class="hero-bio">
+            I am an aspiring software developer passionate about <strong>C/C++</strong>, <strong>Java</strong>,
+            <strong>Data Structures &amp; Algorithms</strong>, and <strong>Full-Stack Web Development</strong>.
+            Currently pursuing my B.Tech in Computer Engineering (2025 Pattern, Semester III), I enjoy building
+            real-world software projects, leading hackathon teams, and solving algorithmic challenges on LeetCode.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="profile-card">
+            <div class="avatar-ring">
+              <!-- ===========================================================
+                   PASTE YOUR PROFILE PHOTO PATH HERE:
+                   Keep "WhatsApp Image 2026-12-02 at 1.18.24 AM.jpeg" in the
+                   same folder as index.html (or replace with your photo path)
+                   =========================================================== -->
+              <img
+                src="WhatsApp Image 2026-12-02 at 1.18.24 AM.jpeg"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%231e3a8a%22/><circle cx=%22200%22 cy=%22150%22 r=%2265%22 fill=%22%23dbeafe%22/><path d=%22M90 350 C90 270 310 270 310 350%22 fill=%22%23dbeafe%22/></svg>';"
+                alt="Akshay Desai Profile Photo"
+              />
+            </div>
+            <h2>Akshay Nandkumar Desai</h2>
+            <p class="profile-role">Roll No: CO2119 • SYCO-A</p>
+            <p class="profile-loc">ZCOER, Narhe, Pune – 411041</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. EDUCATION SECTION (#education)
+         ===================================================================== -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Academic Timeline</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <div class="grid-2">
+          <!-- B.Tech Degree -->
+          <div class="card">
+            <div class="edu-meta">
+              <span class="badge-blue">2025 – 2029 (Pursuing)</span>
+              <span class="badge-gray">S.Y. Semester III • Roll No: CO2119</span>
+            </div>
+            <h3>Bachelor of Technology (B.Tech) in Computer Engineering</h3>
+            <p class="edu-inst">Zeal College of Engineering &amp; Research (ZCOER), Pune</p>
+            <p class="edu-sub">An Autonomous Institute Affiliated to Savitribai Phule Pune University (2025 Pattern)</p>
+            <p>
+              Core coursework includes Data Structures &amp; Algorithms, Object-Oriented Programming (C++ &amp; Java),
+              Computer Architecture, Database Management, and Digital Literacy &amp; Applications.
+            </p>
+          </div>
+
+          <!-- Higher Secondary & Secondary Foundation -->
+          <div class="card">
+            <div class="edu-meta">
+              <span class="badge-blue">Academic Foundation</span>
+              <span class="badge-gray">HSC (Class XII) &amp; SSC (Class X)</span>
+            </div>
+            <h3>Higher Secondary (HSC) &amp; Secondary School (SSC)</h3>
+            <p class="edu-inst">Maharashtra State Board (Pune Division)</p>
+            <p class="edu-sub">Science Stream — Physics, Chemistry, Mathematics &amp; Computer Science / IT</p>
+            <p>
+              Completed Class X (SSC) and Class XII (HSC) with a strong analytical foundation in mathematics,
+              problem-solving logic, and introductory computer programming.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SKILLS SECTION (#skills)
+         ===================================================================== -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Technical Competencies</span>
+          <h2 class="section-title">Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Programming Languages -->
+          <div class="skill-box">
+            <h3><span class="dot"></span> Programming Languages</h3>
+            <div class="tag-list">
+              <span class="skill-tag">C</span>
+              <span class="skill-tag">C++</span>
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">PHP</span>
+              <span class="skill-tag">JavaScript</span>
+            </div>
+          </div>
+
+          <!-- Web & Database -->
+          <div class="skill-box">
+            <h3><span class="dot"></span> Web &amp; Database</h3>
+            <div class="tag-list">
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">Responsive Design</span>
+            </div>
+          </div>
+
+          <!-- Core Computer Science -->
+          <div class="skill-box">
+            <h3><span class="dot"></span> Core Computer Science</h3>
+            <div class="tag-list">
+              <span class="skill-tag">Data Structures &amp; Algorithms (DSA)</span>
+              <span class="skill-tag">Object-Oriented Programming (OOP)</span>
+              <span class="skill-tag">Computer Architecture</span>
+            </div>
+          </div>
+
+          <!-- Tools & Platforms -->
+          <div class="skill-box">
+            <h3><span class="dot"></span> Tools &amp; Platforms</h3>
+            <div class="tag-list">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">LeetCode</span>
+              <span class="skill-tag">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. PROJECTS / INTERNSHIPS SECTION (#projects)
+         ===================================================================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">GitHub Portfolio</span>
+          <h2 class="section-title">Projects &amp; Practical Work</h2>
+        </div>
+
+        <div class="grid-2">
+          <!-- Project 1: AgriShare -->
+          <article class="media-card">
+            <div class="media-preview">
+              <!-- ===========================================================
+                   PASTE AGRISHARE PROJECT SCREENSHOT PATH HERE:
+                   Save your AgriShare screenshot as "project-agrishare.png"
+                   in the same folder (or update the src path below)
+                   =========================================================== -->
+              <img
+                src="project-agrishare.png"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22440%22 viewBox=%220 0 800 440%22><rect width=%22800%22 height=%22440%22 fill=%22%231e3a8a%22/><text x=%22400%22 y=%22205%22 font-family=%22Arial,sans-serif%22 font-size=%2232%22 font-weight=%22bold%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>AgriShare Platform</text><text x=%22400%22 y=%22248%22 font-family=%22Arial,sans-serif%22 font-size=%2218%22 fill=%22%23bfdbfe%22 text-anchor=%22middle%22>Farmer Equipment Sharing Web Application</text></svg>';"
+                alt="AgriShare Farmer Equipment Sharing Platform Screenshot"
+              />
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="media-top">
+                  <span class="badge-blue">Full-Stack Web App</span>
+                  <span class="tech-line">PHP • MySQL • HTML • CSS • JS</span>
+                </div>
+                <h3>AgriShare — Farmer Equipment Sharing Platform</h3>
+                <p>
+                  Web platform enabling farmers to list, rent, and manage agricultural equipment with dedicated
+                  admin, equipment owner, and customer modules.
+                </p>
+              </div>
+              <div class="card-footer-link">
+                <a href="https://github.com/ash0035k/agri-share" target="_blank" rel="noopener noreferrer">
+                  View Repository on GitHub &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Capacity Connect -->
+          <article class="media-card">
+            <div class="media-preview">
+              <!-- ===========================================================
+                   PASTE CAPACITY CONNECT SCREENSHOT PATH HERE:
+                   Save your Capacity Connect screenshot as "project-capacity.png"
+                   in the same folder (or update the src path below)
+                   =========================================================== -->
+              <img
+                src="project-capacity.png"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22440%22 viewBox=%220 0 800 440%22><rect width=%22800%22 height=%22440%22 fill=%22%230f766e%22/><text x=%22400%22 y=%22205%22 font-family=%22Arial,sans-serif%22 font-size=%2232%22 font-weight=%22bold%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>Capacity Connect</text><text x=%22400%22 y=%22248%22 font-family=%22Arial,sans-serif%22 font-size=%2218%22 fill=%22%23ccfbf1%22 text-anchor=%22middle%22>Smart India Hackathon (SIH) 2026 Prototype</text></svg>';"
+                alt="Capacity Connect SIH 2026 Prototype Screenshot"
+              />
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="media-top">
+                  <span class="badge-blue">SIH 2026 Prototype</span>
+                  <span class="tech-line">HTML5 • CSS3 • JavaScript</span>
+                </div>
+                <h3>Capacity Connect — SIH 2026 Prototype</h3>
+                <p>
+                  Smart India Hackathon 2026 prototype developed as Team Lead for streamlined resource and capacity
+                  coordination.
+                </p>
+              </div>
+              <div class="card-footer-link">
+                <a href="https://github.com/ash0035k/capacity-connect" target="_blank" rel="noopener noreferrer">
+                  View Repository on GitHub &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CERTIFICATIONS / ACHIEVEMENTS SECTION (#certifications)
+         ===================================================================== -->
+    <section id="certifications" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Verified Credentials</span>
+          <h2 class="section-title">Certifications &amp; Achievements</h2>
+        </div>
+
+        <div class="grid-2">
+          <!-- Achievement 1: SIH 2026 Certificate -->
+          <article class="media-card">
+            <div class="media-preview">
+              <!-- ===========================================================
+                   PASTE SIH 2026 CERTIFICATE PHOTO/PDF PATH HERE:
+                   Keep "DOC-20260930-WA0006_2.pdf" in the same folder
+                   (or replace with "cert-sih2026.jpg" if converted to image)
+                   =========================================================== -->
+              <object
+                data="DOC-20260930-WA0006_2.pdf#toolbar=0&navpanes=0"
+                type="application/pdf"
+                aria-label="SIH 2026 Certificate of Participation"
+              >
+                <img
+                  src="sih.png"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22440%22 viewBox=%220 0 800 440%22><rect width=%22800%22 height=%22440%22 fill=%22%231e3a8a%22/><text x=%22400%22 y=%22195%22 font-family=%22Arial,sans-serif%22 font-size=%2228%22 font-weight=%22bold%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>Smart India Hackathon (SIH) 2026</text><text x=%22400%22 y=%22238%22 font-family=%22Arial,sans-serif%22 font-size=%2218%22 fill=%22%23bfdbfe%22 text-anchor=%22middle%22>Certificate of Participation — ZCOER Pune (10/09/2026)</text></svg>';"
+                  alt="SIH 2026 Certificate of Participation"
+                />
+              </object>
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="media-top">
+                  <span class="badge-blue">10/09/2026 • ZCOER, Narhe, Pune</span>
+                  <span class="tech-line">Hackathon Leadership</span>
+                </div>
+                <h3>Smart India Hackathon (SIH) 2026 — Team Lead &amp; Participant</h3>
+                <p>
+                  Awarded Certificate of Participation for leading a student team in the Internal Hackathon for SIH 2026
+                  organized at Zeal College of Engineering &amp; Research, Pune.
+                </p>
+              </div>
+              <div class="card-footer-link">
+                <a href="DOC-20260930-WA0006_2.pdf" target="_blank" rel="noopener noreferrer">
+                  Open Full Certificate (PDF) &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Achievement 2: LeetCode Algorithmic Problem Solving -->
+          <article class="media-card">
+            <div class="media-preview">
+              <!-- ===========================================================
+                   PASTE LEETCODE SCREENSHOT PATH HERE:
+                   Keep "Screenshot 2026-12-02 015300_2.png" in the same folder
+                   (or replace with your updated LeetCode screenshot path)
+                   =========================================================== -->
+              <img
+                src="leetcode.png"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22440%22 viewBox=%220 0 800 440%22><rect width=%22800%22 height=%22440%22 fill=%22%23b45309%22/><text x=%22400%22 y=%22195%22 font-family=%22Arial,sans-serif%22 font-size=%2228%22 font-weight=%22bold%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>LeetCode C++ Problem Solving</text><text x=%22400%22 y=%22238%22 font-family=%22Arial,sans-serif%22 font-size=%2218%22 fill=%22%23fef3c7%22 text-anchor=%22middle%22>5 Algorithmic Problems Solved (3 Hard, 2 Medium)</text></svg>';"
+                alt="LeetCode C++ Algorithmic Problem Solving Screenshot"
+              />
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="media-top">
+                  <span class="badge-blue">C++ • Data Structures &amp; Algorithms</span>
+                  <span class="tech-line">5 Accepted Solutions</span>
+                </div>
+                <h3>LeetCode Algorithmic Problem Solving (C++)</h3>
+                <p>
+                  Solved 5 algorithmic coding problems (3 Hard, 2 Medium) in C++ including
+                  <em>Median of Two Sorted Arrays</em>, <em>Regular Expression Matching</em>, and
+                  <em>Merge k Sorted Lists</em>.
+                </p>
+              </div>
+              <div class="card-footer-link">
+                <a href="https://leetcode.com/u/ash00_35k/" target="_blank" rel="noopener noreferrer">
+                  View LeetCode Profile &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CONTACT INFORMATION SECTION (#contact)
+         ===================================================================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Contact Information</h2>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Card: Profiles & Details -->
+          <div class="card">
+            <h3>Connect With Me</h3>
+            <p style="margin-top: 6px; font-size: 0.94rem;">
+              Reach out for project collaborations, hackathons, or software development opportunities.
+            </p>
+            <ul class="contact-list">
+              <li>
+                <strong>Location:</strong>
+                <span>Pune, Maharashtra, India</span>
+              </li>
+              <li>
+                <strong>College:</strong>
+                <span>Zeal College of Engineering &amp; Research, Pune</span>
+              </li>
+              <li>
+                <strong>Email:</strong>
+                <a href="mailto:akshay.desai@example.com">akshay.desai@example.com</a>
+              </li>
+              <li>
+                <strong>LinkedIn:</strong>
+                <a href="https://www.linkedin.com/in/akshay-desai-7ba191430" target="_blank" rel="noopener noreferrer">
+                  linkedin.com/in/akshay-desai-7ba191430
+                </a>
+              </li>
+              <li>
+                <strong>GitHub:</strong>
+                <a href="https://github.com/ash0035k" target="_blank" rel="noopener noreferrer">
+                  github.com/ash0035k
+                </a>
+              </li>
+              <li>
+                <strong>LeetCode:</strong>
+                <a href="https://leetcode.com/u/ash00_35k/" target="_blank" rel="noopener noreferrer">
+                  leetcode.com/u/ash00_35k/
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Card: Quick Message Form -->
+          <div class="card">
+            <h3 style="margin-bottom: 14px;">Send a Quick Message</h3>
+            <form id="contact-form">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input id="name" type="text" class="form-control" required placeholder="Enter your name" />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Your Email</label>
+                <input id="email" type="email" class="form-control" required placeholder="you@example.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" rows="4" class="form-control" required placeholder="Write your message here..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Send Message</button>
+
+              <div id="feedback-box" class="feedback-box">
+                Thank you! Your message has been recorded. You can also connect directly via LinkedIn or GitHub.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Akshay Desai (Roll No: CO2119) • S.Y. B.Tech Computer Engineering, ZCOER Pune</p>
+      <p>CIE-II Activity-6 • Digital Literacy and Applications (AY 2026–27)</p>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       SIMPLE JAVASCRIPT FOR MOBILE NAVIGATION & FORM CONFIRMATION
+       ======================================================================= -->
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+        });
+      });
+    }
+
+    const contactForm = document.getElementById('contact-form');
+    const feedbackBox = document.getElementById('feedback-box');
+
+    if (contactForm && feedbackBox) {
+      contactForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        feedbackBox.style.display = 'block';
+        contactForm.reset();
+      });
+    }
+  </script>
+</body>
+</html>
